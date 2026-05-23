@@ -1,5 +1,19 @@
 # Python dependencies for the AI Browser Agent.
 # Install with: pip install -r requirements.txt
 # After installing, run once: playwright install
+
+# Browser automation.
 playwright
+
+# CSV / table data handling.
 pandas
+
+# LLM provider (OpenAI). We use this to parse the user's request and
+# to generate one-sentence pros/cons for each product.
+openai
+
+# Loads OPENAI_API_KEY from a local .env file.
+python-dotenv
+
+# Renders a nicely formatted ASCII table in the terminal.
+tabulate

@@ -26,3 +26,73 @@ Requirements:
 8. Add requirements.txt.
 9. Add clear comments for beginners.
 10. Keep code simple and easy to explain in a course.
+
+
+============================
+
+
+Update the existing ai-browser-agent project.
+
+Goal:
+Extract search results from a webpage and save them to CSV.
+
+Requirements:
+1. Open https://remoteok.com/remote-dev-jobs using Playwright.
+2. Read webpage content.
+3. Extract:
+   - title
+   - company
+   - location
+4. Store results in a Python list.
+5. Save results to jobs.csv using pandas.
+6. Keep implementation beginner friendly.
+7. Add comments explaining the workflow.
+8. Keep code modular and simple.
+
+Do not use advanced frameworks.
+
+=================
+
+Update the existing ai-browser-agent project.
+
+Goal:
+Create a reusable agentic shopping workflow using Playwright and an LLM.
+
+Important context:
+So far, the project only uses Playwright for browser automation.
+Now add an actual LLM layer inside the Python application.
+
+Architecture:
+- LLM = understands user intent and generates pros/cons
+- Playwright = controls the browser
+- Python = coordinates the workflow
+
+Requirements:
+1. Use OpenAI as the default LLM provider.
+2. Load OPENAI_API_KEY from a .env file using python-dotenv.
+3. Add a natural language user request near the top of main.py:
+   USER_REQUEST = "Find me three top-rated wireless earbuds under $80"
+4. Use the LLM to parse USER_REQUEST into:
+   - product_search_query
+   - maximum_budget
+   - number_of_products
+5. Open Amazon.com using Playwright.
+6. Fill the Amazon search box with product_search_query.
+7. Submit the search.
+8. Extract product name, price, and star rating.
+9. Filter products under maximum_budget.
+10. Sort by highest rating first.
+11. Return the top number_of_products products.
+12. Use the LLM to generate one-sentence pros and cons.
+13. Display final result as a structured table in the terminal.
+14. Keep code modular, beginner friendly, and well commented.
+
+Safety:
+- Do not log in.
+- Do not add products to cart.
+- Do not automate checkout.
+- Do not bypass CAPTCHA or bot protection.
+- Read-only product research only.
+
+Do not use advanced frameworks.
+

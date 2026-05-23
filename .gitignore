@@ -1,0 +1,15 @@
+# Secrets — never commit your real .env.
+.env
+
+# Python.
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Playwright / scraper artifacts.
+debug.png
+debug.html
+jobs.csv
+shopping_results.csv
+.env
