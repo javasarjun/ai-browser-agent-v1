@@ -2,3 +2,4 @@
 # Install with: pip install -r requirements.txt
 # After installing, run once: playwright install
 playwright
+pandas
