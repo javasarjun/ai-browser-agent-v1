@@ -1,0 +1,4 @@
+# Python dependencies for the AI Browser Agent.
+# Install with: pip install -r requirements.txt
+# After installing, run once: playwright install
+playwright

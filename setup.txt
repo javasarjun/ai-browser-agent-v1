@@ -1,0 +1,28 @@
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# Mac/Linux
+source venv/bin/activate
+
+pip install playwright
+playwright install
+
+
+Create a Python project called ai-browser-agent.
+
+Goal:
+Build the foundation for an AI browser agent using Playwright.
+
+Requirements:
+1. Create a clean project structure.
+2. Add main.py.
+3. Add browser_controller.py.
+4. Use Playwright sync API.
+5. Browser should launch in visible mode.
+6. Open https://google.com.
+7. Keep browser open until user presses Enter.
+8. Add requirements.txt.
+9. Add clear comments for beginners.
+10. Keep code simple and easy to explain in a course.
