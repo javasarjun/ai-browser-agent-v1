@@ -96,3 +96,96 @@ Safety:
 
 Do not use advanced frameworks.
 
+=========================================
+
+Use the existing Lecture 07 script as a starting point if available.
+
+Create or refactor into a new file:
+autonomous_agent_loop.py
+
+Reuse:
+- .env loading
+- OpenAI client setup
+- Playwright browser setup
+- clean terminal printing
+
+Replace the fixed workflow with an autonomous observe-think-act loop.
+
+Goal:
+Build an autonomous observe-think-act browser loop using Python, Playwright, OpenAI, and python-dotenv.
+
+Task:
+Find the cheapest book with a 5-star rating within the first 3 pages of https://books.toscrape.com/
+
+Return:
+- book title
+- price
+- rating
+- page URL
+
+Important:
+This should demonstrate a true autonomous agent loop:
+observe page → ask LLM for next action → execute action → observe again → repeat until done.
+
+Architecture:
+- LLM decides the next action
+- Playwright executes browser actions
+- Python coordinates the loop
+- The action space must be limited and safe
+
+Allowed actions:
+1. extract_books
+   - Extract book titles, prices, ratings, and links from the current page.
+
+2. click_next_page
+   - Click the next page button if available.
+
+3. finish
+   - Stop the loop and return the best result found.
+
+Guardrails:
+1. MAX_PAGES = 3
+2. MAX_STEPS = 6
+3. Only allow actions from the approved action list.
+4. Validate every LLM action before executing it.
+5. If the LLM returns an invalid action, do not execute it.
+6. Never allow arbitrary click, type, navigation, login, checkout, or form submission actions.
+
+Requirements:
+1. Use OpenAI as the LLM provider.
+2. Load OPENAI_API_KEY from .env.
+3. Open https://books.toscrape.com/ with Playwright.
+4. Maintain agent memory during the run:
+   - current page number
+   - pages visited
+   - best matching book found so far
+   - last extracted books
+   - steps completed
+5. On each loop:
+   - observe the current page
+   - send a concise observation and memory to the LLM
+   - ask the LLM to choose one allowed action
+   - validate the returned action
+   - execute the action with Playwright
+   - update memory
+6. Stop when:
+   - LLM returns finish
+   - there is no next page
+   - MAX_PAGES = 3 is reached
+   - MAX_STEPS = 6 is reached
+7. Print each step clearly:
+   - current step number
+   - current page number
+   - observation
+   - LLM decision
+   - action executed
+   - current best result
+8. Keep the code modular and beginner friendly.
+10. Do not use advanced frameworks.
+11. Do not log in.
+12. Do not submit forms.
+13. Do not bypass bot protection.
+14. Do not allow arbitrary browser actions.
+
+Return clean final output in the terminal.
+
